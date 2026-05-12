@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Conectando el Futuro Rural</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://kit.fontawesome.com/4ad53f6dfc.js" crossorigin="anonymous"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f4f6f9;
+      color:#222;
+    }
+
+    a{
+      text-decoration:none;
+      color:#083b82;
+      word-break:break-word;
+    }
+
+    .container{
+      width:95%;
+      max-width:1400px;
+      margin:auto;
+    }
+
+    header{
+      background:white;
+      padding:20px 0;
+      border-bottom:1px solid #ddd;
+    }
+
+    .top-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+
+    .logo{
+      font-size:55px;
+      color:#003c8f;
+    }
+
+    .logo-text h1{
+      font-size:40px;
+      color:#083b82;
+    }
+
+    .logo-text p{
+      color:#444;
+      font-size:17px;
+    }
+
+    .search-social{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:15px;
+    }
+
+    .search-box{
+      display:flex;
+    }
+
+    .search-box input{
+      padding:12px;
+      width:280px;
+      border:1px solid #ccc;
+      outline:none;
+    }
+
+    .search-box button{
+      background:#083b82;
+      color:white;
+      border:none;
+      padding:0 18px;
+      cursor:pointer;
+    }
+
+    nav{
+      background:#002f6c;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      flex-wrap:wrap;
+    }
+
+    nav ul li{
+      padding:18px 25px;
+      color:white;
+      font-weight:500;
+      transition:.3s;
+      cursor:pointer;
+    }
+
+    nav ul li:hover{
+      background:#0d4ca5;
+    }
+
+    .hero{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns:2.5fr 1fr;
+      gap:20px;
+    }
+
+    .hero-left{
+      position:relative;
+      overflow:hidden;
+      border-radius:12px;
+    }
+
+    .hero-left img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .hero-overlay{
+      position:absolute;
+      top:50px;
+      left:40px;
+      background:rgba(0,38,92,.85);
+      color:white;
+      width:45%;
+      padding:30px;
+      border-radius:25px;
+    }
+
+    .hero-overlay h2{
+      font-size:48px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-overlay p{
+      font-size:20px;
+      line-height:1.7;
+    }
+
+    .sidebar{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 2px 6px rgba(0,0,0,.08);
+    }
+
+    .card h3{
+      margin-bottom:20px;
+      color:#083b82;
+    }
+
+    .follow-links{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .follow-links div{
+      display:flex;
+      align-items:flex-start;
+      gap:15px;
+    }
+
+    .main-content{
+      margin-top:25px;
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:20px;
+    }
+
+    .section{
+      background:white;
+      padding:30px;
+      border-radius:12px;
+      box-shadow:0 2px 6px rgba(0,0,0,.08);
+      margin-bottom:20px;
+    }
+
+    .section h2{
+      color:#083b82;
+      margin-bottom:20px;
+    }
+
+    .section img{
+      width:100%;
+      border-radius:12px;
+      margin:20px 0;
+    }
+
+    .section p{
+      line-height:1.9;
+      margin-bottom:15px;
+    }
+
+    .section ul{
+      margin-left:20px;
+      line-height:2;
+    }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:20px;
+    }
+
+    .tag{
+      background:#e8eef9;
+      color:#083b82;
+      padding:10px 15px;
+      border-radius:20px;
+      font-size:14px;
+    }
+
+    footer{
+      margin-top:30px;
+      background:#002f6c;
+      color:white;
+      padding:40px 0;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+    }
+
+    footer h3{
+      margin-bottom:15px;
+    }
+
+    footer p, footer li{
+      line-height:1.8;
+      color:#d8d8d8;
+    }
+
+    footer ul{
+      list-style:none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="container top-header">
+
+    <div class="logo-area">
+
+      <div class="logo">
+        <i class="fas fa-book-reader"></i>
+      </div>
+
+      <div class="logo-text">
+        <h1>Conectando el Futuro Rural</h1>
+
+        <p>
+          Educación, tecnología e inclusión digital para un Perú más equitativo
+        </p>
+      </div>
+
+    </div>
+
+    <div class="search-social">
+
+      <div class="search-box">
+        <input type="text" placeholder="Buscar...">
+        <button><i class="fas fa-search"></i></button>
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+<nav>
+
+  <div class="container">
+
+    <ul>
+      <li>INICIO</li>
+      <li>INTRODUCCIÓN</li>
+      <li>DESARROLLO</li>
+      <li>ODS</li>
+      <li>CONCLUSIONES</li>
+      <li>REFERENCIAS</li>
+    </ul>
+
+  </div>
+
+</nav>
+
+<div class="container hero">
+
+  <div class="hero-left">
+
+    <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?q=80&w=1600&auto=format&fit=crop">
+
+    <div class="hero-overlay">
+
+      <h2>
+        Análisis de la brecha digital de la educación en zonas rurales del Perú
+      </h2>
+
+      <p>
+        Exploramos los desafíos, consecuencias y soluciones para garantizar una educación inclusiva y de calidad mediante el acceso equitativo a la tecnología.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="sidebar">
+
+    <div class="card">
+
+      <h3>REFERENCIAS BIBLIOGRÁFICAS</h3>
+
+      <div class="follow-links">
+
+        <div>
+          <i class="fas fa-book fa-2x"></i>
+
+          <a href="https://blogs.worldbank.org/edutech" target="_blank">
+            https://blogs.worldbank.org/edutech
+          </a>
+        </div>
+
+        <div>
+          <i class="fas fa-book fa-2x"></i>
+
+          <a href="https://repositorio.flacsoandes.edu.ec/server/api/core/bitstreams/0d3ea9ce-dd1a-4ed0-b7de-d07e7da566e6/content" target="_blank">
+            https://repositorio.flacsoandes.edu.ec/server/api/core/bitstreams/0d3ea9ce-dd1a-4ed0-b7de-d07e7da566e6/content
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <h3>VENTAJAS</h3>
+
+      <div class="follow-links">
+
+        <div>
+          <i class="fas fa-check-circle fa-2x"></i>
+
+          <p>
+            <strong>Uso de multimedia:</strong> Permite que las clases sean más dinámicas al integrar imágenes, videos y sonidos.
+          </p>
+        </div>
+
+        <div>
+          <i class="fas fa-check-circle fa-2x"></i>
+
+          <p>
+            <strong>Trabajo en equipo:</strong> Facilita que aprendamos unos de otros de forma colaborativa mediante plataformas digitales.
+          </p>
+        </div>
+
+        <div>
+          <i class="fas fa-check-circle fa-2x"></i>
+
+          <p>
+            <strong>Mejor comunicación:</strong> Ayuda a que podamos explicar nuestras ideas de una forma más clara y visualmente atractiva.
+          </p>
+        </div>
+
+        <div>
+          <i class="fas fa-check-circle fa-2x"></i>
+
+          <p>
+            <strong>Acceso a la información:</strong> Hace que buscar fuentes confiables para nuestras tareas sea mucho más rápido y sencillo.
+          </p>
+        </div>
+
+        <div>
+          <i class="fas fa-check-circle fa-2x"></i>
+
+          <p>
+            <strong>Difusión académica:</strong> Ayuda a que los trabajos y proyectos que hacemos lleguen a más personas.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="container main-content">
+
+  <div>
+
+    <div class="section">
+
+      <h2>¿Cuál es la problemática?</h2>
+
+      <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=1200&auto=format&fit=crop">
+
+      <p>
+        En muchas zonas rurales del Perú existen dificultades relacionadas con el acceso a internet, dispositivos tecnológicos y competencias digitales.
+      </p>
+
+      <p>
+        Esto afecta a estudiantes y profesores quienes tienen complicaciones para participar en entornos educativos digitales.
+      </p>
+
+      <p>
+        La falta de conectividad, la escasa infraestructura tecnológica y las desigualdades económicas siguen aumentando la brecha educativa entre las zonas rurales y urbanas.
+      </p>
+
+    </div>
+
+    <div class="section">
+
+      <h2>Desarrollo del tema</h2>
+
+      <h3>¿Qué es la brecha digital?</h3>
+
+      <p>
+        Es la desigualdad en el acceso, uso y aprovechamiento de las tecnologías de información y comunicación entre diferentes grupos sociales.
+      </p>
+
+      <h3>Problemas encontrados</h3>
+
+      <ul>
+
+        <li>
+          <strong>Escasa conectividad a internet.</strong><br>
+          Muchas comunidades rurales no cuentan con acceso estable a internet, dificultando el desarrollo de clases virtuales y el acceso a plataformas educativas.
+        </li>
+
+        <li>
+          <strong>Falta de dispositivos tecnológicos.</strong><br>
+          Múltiples estudiantes no poseen computadoras, tablets o teléfonos adecuados para realizar actividades académicas.
+        </li>
+
+        <li>
+          <strong>Infraestructura tecnológica deficiente.</strong><br>
+          Las instituciones educativas rurales muestran limitaciones en equipamiento tecnológico y acceso a servicios digitales.
+        </li>
+
+        <li>
+          <strong>Limitadas habilidades digitales.</strong><br>
+          Tanto estudiantes como docentes reflejan dificultades en el manejo de herramientas digitales necesarias para el aprendizaje virtual.
+        </li>
+
+      </ul>
+
+    </div>
+
+    <div class="section">
+
+      <h2>CONSECUENCIAS</h2>
+
+
+      <ul>
+        <li>Bajo rendimiento académico.</li>
+        <li>Desigualdad educativa.</li>
+        <li>Dificultades en la educación virtual.</li>
+        <li>Limitado acceso a información y conocimiento.</li>
+        <li>Menores oportunidades de desarrollo académico y profesional.</li>
+      </ul>
+
+    </div>
+
+    <div class="section">
+
+      <h2>COMENTARIO</h2>
+
+      <p>
+        La brecha digital muchas veces limita la educación de calidad en muchas zonas rurales del Perú, ya que las tecnologías pueden mejorar el aprendizaje en las personas.
+Por ello, es crucial implementar políticas públicas para fortalecer el acceso a cada vez más zonas del Perú.
+      </p>
+
+    </div>
+
+    <div class="section">
+
+      <h2>CONCLUSIÓN</h2>
+
+      <ul>
+     El compromiso de todos los sectores de la sociedad es esencial para construir un futuro en el que cada niño y joven tenga las mismas oportunidades de aprendizaje y crecimiento,  independientemente del lugar donde viva. Promover una educación equitativa es un paso fundamental hacia un mundo más justo y próspero.
+      </ul>
+
+    </div>
+
+  </div>
+
+  <div>
+
+    <div class="section">
+
+      <h2>ODS</h2>
+
+      <p>
+        Este estudio está alineado con el ODS número 9, el cual se centra en mejorar la infraestructura y la innovación.
+      </p>
+
+      <p>
+        Lo que se intenta es que la tecnología no sea solo para unos pocos, sino que el acceso sea justo para todos.
+      </p>
+
+      <p>
+        Al reforzar las comunicaciones, se busca que más personas puedan estudiar y superarse, eliminando esas barreras tecnológicas que existen hoy en día.
+      </p>
+
+<img src="https://pbs.twimg.com/media/EB9iRhsXsAIjxqE.jpg" alt="ODS 9">
+    </div>
+
+    <div class="section">
+
+      <h2>Etiquetas</h2>
+
+      <div class="tags">
+
+        <div class="tag">Brecha digital</div>
+        <div class="tag">Educación rural</div>
+        <div class="tag">ODS 9</div>
+        <div class="tag">Tecnología educativa</div>
+        <div class="tag">Inclusión digital</div>
+        <div class="tag">Conectividad</div>
+
+      </div>
+
+    </div>
+
+    <div class="section">
+
+      <h2>PLATAFORMAS POPULARES PARA CREAR BLOGS</h2>
+
+      <ul>
+        <li>Blogger</li>
+        <li>WordPress</li>
+        <li>Wix</li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+
+  <div class="container footer-grid">
+
+    <div>
+
+      <h3>Sobre el blog</h3>
+
+      <p>
+        Blog académico creado para analizar la brecha digital en la educación rural del Perú y proponer soluciones tecnológicas inclusivas.
+      </p>
+
+    </div>
+
+    <div>
+
+      <h3>Integrantes</h3>
+
+      <ul>
+        <li>Balladares Timoteo, Dominique D'Alessandro</li>
+        <li>Benabides Benites, Marco Jose</li>
+        <li>Calderón Ruiz Britany, Michell</li>
+        <li>Carmen Ureta, Andrea Rouse</li>
+        <li>Carrasco Flores, Norka Alessandra</li>
+      </ul>
+
+    </div>
+
+    <div>
+
+    <div>
+
+  <div>
+
+  <div style="display:flex; align-items:center; gap:15px;">
+
+  <img 
+    src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Logo_UCV.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
+    alt="Logo UCV"
+    style="width:120px;"
+  >
+
+  <div>
+
+    <h3>Universidad</h3>
+
+    <p>
+      Universidad César Vallejo<br>
+      Facultad de Ingeniería y Arquitectura<br>
+      Escuela Profesional de Ingeniería de Sistemas
+      <p>Piura-2026</p>
+    </p>
+
+  </div>
+
+</div>
+
+  </div>
+
+</footer>
+
+</body>
+</html>
